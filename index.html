@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#1e3a8a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="RGU Tracker" />
+<meta name="application-name" content="RGU Tracker" />
+<title>Royal Global University — Fee, Scholarship, Visa &amp; Passport Tracker</title>
+
+<!-- Custom App Icon & Dynamic Manifest for Home Screen Shortcuts -->
+<link id="app-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23bg)'/%3E%3Cpolygon points='256,110 416,185 256,260 96,185' fill='%23ffffff'/%3E%3Cpath d='M156 225 V295 C156 335 356 335 356 295 V225 L256 272 Z' fill='%23dbeafe'/%3E%3Crect x='394' y='185' width='14' height='95' rx='7' fill='%23fbbf24'/%3E%3Ccircle cx='401' cy='288' r='14' fill='%23fbbf24'/%3E%3Crect x='166' y='355' width='180' height='54' rx='12' fill='%230f172a'/%3E%3Ctext x='256' y='391' font-family='sans-serif' font-size='30' font-weight='bold' fill='%2334d399' text-anchor='middle'%3ERGU%3C/text%3E%3C/svg%3E" />
+<link id="apple-icon" rel="apple-touch-icon" href="" />
+<link id="app-manifest" rel="manifest" href="" />
+
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --gold: #b45309;
+    --gold-light: #fffbeb;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --success: #15803d;
+    --success-light: #f0fdf4;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0f766e 100%);
+    color: #fff;
+    padding: 20px 16px 18px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: #2563eb; color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-teal { background: #0f766e; color: #fff; }
+  .btn-teal:hover { background: #115e59; }
+  .btn-outline-light {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border-color: rgba(255,255,255,0.28);
+  }
+  .btn-outline-light:hover { background: rgba(255,255,255,0.22); }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover { background: #f1f5f9; }
+  .btn-danger {
+    background: var(--danger-light);
+    color: var(--danger);
+    border-color: #fecaca;
+  }
+  .btn-danger:hover { background: #fee2e2; }
+  .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 0 6px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.84rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2, .card h3 {
+    margin: 0 0 10px;
+    font-size: 1.02rem;
+  }
+  .kpi-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .kpi-val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin: 6px 0 2px;
+    color: var(--text);
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .badge-paid { background: var(--success-light); color: var(--success); }
+  .badge-partial { background: var(--gold-light); color: var(--gold); }
+  .badge-unpaid { background: var(--danger-light); color: var(--danger); }
+  .badge-schol { background: var(--accent-light); color: var(--accent); }
+  .badge-info { background: var(--primary-light); color: var(--primary); }
+
+  .alert-banner {
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .alert-warn {
+    background: var(--gold-light);
+    border: 1px solid #fde68a;
+    color: #92400e;
+  }
+  .alert-danger {
+    background: var(--danger-light);
+    border: 1px solid #fecaca;
+    color: #991b1b;
+  }
+  .alert-ok {
+    background: var(--success-light);
+    border: 1px solid #bbf7d0;
+    color: #166534;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 11px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0f766e, #2563eb);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #334155;
+  }
+  .field input, .field select, .field textarea {
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    background: #fff;
+    color: var(--text);
+    width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  .upload-zone {
+    border: 1.5px dashed #94a3b8;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 12px;
+  }
+  .upload-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .thumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .thumb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+  .thumb-chip img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .id-preview-box {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    background: #f8fafc;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .id-card-thumb {
+    position: relative;
+    width: 120px;
+    height: 86px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .id-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .id-card-del {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(185, 28, 28, 0.9);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    cursor: pointer;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  th, td {
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.86rem;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: auto;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  video#cameraStream {
+    width: 100%;
+    max-height: 55vh;
+    background: #000;
+    border-radius: 10px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 1200;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) {
+    .brand h1 { font-size: 1.08rem; }
+    .kpi-val { font-size: 1.25rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="brand-row">
+        <svg class="brand-badge" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-label="RGU Tracker Icon">
+          <defs>
+            <linearGradient id="hbg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="115" fill="url(#hbg)"/>
+          <polygon points="256,110 416,185 256,260 96,185" fill="#ffffff"/>
+          <path d="M156 225 V295 C156 335 356 335 356 295 V225 L256 272 Z" fill="#dbeafe"/>
+          <rect x="394" y="185" width="14" height="95" rx="7" fill="#fbbf24"/>
+          <circle cx="401" cy="288" r="14" fill="#fbbf24"/>
+          <rect x="166" y="355" width="180" height="54" rx="12" fill="#0f172a"/>
+          <text x="256" y="391" font-family="sans-serif" font-size="30" font-weight="bold" fill="#34d399" text-anchor="middle">RGU</text>
+        </svg>
+        <div class="brand">
+          <h1>Royal Global University (RGU) — Fee, Scholarship, Visa &amp; Passport Tracker</h1>
+          <p id="headerSubtitle">Student: Daughter • Current Term: Semester 1 • 70% Scholarship / 30% Family Share ($1,000 USD / Sem)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline-light" onclick="exportJSON()">Export JSON Backup</button>
+        <label class="btn btn-outline-light" style="cursor:pointer;">
+          Restore JSON
+          <input type="file" accept=".json" style="display:none" onchange="importJSON(event)" />
+        </label>
+        <button class="btn btn-outline-light" onclick="exportCSV()">Export Payments CSV</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding-bottom: 42px;">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('overview', this)">1. Overview &amp; Profile</button>
+    <button class="tab-btn" onclick="switchTab('semesters', this)">2. Semester Fees</button>
+    <button class="tab-btn" onclick="switchTab('payments', this)">3. Payments (ZAR/USD) &amp; Slips</button>
+    <button class="tab-btn" onclick="switchTab('travel', this)">4. Student Visa &amp; Passport</button>
+    <button class="tab-btn" onclick="switchTab('documents', this)">5. Offer Letter &amp; Vault</button>
+  </nav>
+
+  <div id="expiryAlertContainer"></div>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="section active">
+    <div class="grid-4">
+      <div class="card">
+        <div class="kpi-label">Semester 1 Family Share (30%)</div>
+        <div class="kpi-val" id="kpiSem1Due">$1,000.00</div>
+        <div class="kpi-sub" id="kpiSem1Sub">Paid: $0.00 • Balance: $1,000.00</div>
+        <div class="progress-wrap"><div class="progress-fill" id="sem1Progress" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Total Family Paid (All Sems)</div>
+        <div class="kpi-val" id="kpiTotalUsdPaid">$0.00</div>
+        <div class="kpi-sub" id="kpiTotalZarPaid">Total Rands Paid: R 0.00</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Student Visa Status</div>
+        <div class="kpi-val" id="kpiVisaStatus">Not Set</div>
+        <div class="kpi-sub" id="kpiVisaSub">Enter visa expiry date in Tab 4</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Passport Validity</div>
+        <div class="kpi-val" id="kpiPassStatus">Not Set</div>
+        <div class="kpi-sub" id="kpiPassSub">Enter passport expiry date in Tab 4</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Student &amp; Scholarship Details</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>Student Full Name</label>
+            <input type="text" id="profName" placeholder="Daughter's Full Name" oninput="saveProfile()" />
+          </div>
+          <div class="field">
+            <label>Student ID / Roll No.</label>
+            <input type="text" id="profRoll" placeholder="e.g. RGU-2026-XXXX" oninput="saveProfile()" />
+          </div>
+          <div class="field">
+            <label>Programme / Course</label>
+            <input type="text" id="profCourse" placeholder="e.g. B.A. Psychology / B.Sc" oninput="saveProfile()" />
+          </div>
+          <div class="field">
+            <label>Current Semester</label>
+            <select id="profCurrentSem" onchange="saveProfile()">
+              <option value="1">Semester 1 (Active)</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Family Fee Share per Sem (USD)</label>
+            <input type="number" step="0.01" id="profFamilyUsd" value="1000" oninput="saveProfile()" />
+          </div>
+          <div class="field">
+            <label>Scholarship Percentage (%)</label>
+            <input type="number" step="1" min="0" max="100" id="profScholPct" value="70" oninput="saveProfile()" />
+          </div>
+          <div class="field">
+            <label>Reference ZAR / USD Rate</label>
+            <input type="number" step="0.01" id="profRefRate" value="17.50" oninput="saveProfile()" />
+          </div>
+          <div class="field">
+            <label>University Bank / Portal Ref</label>
+            <input type="text" id="profBankRef" placeholder="SWIFT / Beneficiary Reference" oninput="saveProfile()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>70% Scholarship &amp; Compliance Checklist</h2>
+        <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">Track academic &amp; immigration requirements each semester:</p>
+        <div id="checklistContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SEMESTER SCHEDULE -->
+  <section id="tab-semesters" class="section">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">Semester Fee &amp; 70% Scholarship Breakdown</h2>
+          <p style="margin:3px 0 0;font-size:0.83rem;color:var(--muted);">Gross tuition ($3,333.33/sem) minus 70% scholarship ($2,333.33/sem) = $1,000.00 USD family payable per semester.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="addSemester()">+ Add Semester</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Semester</th>
+              <th>Academic Term</th>
+              <th class="num">Gross Fee (USD)</th>
+              <th class="num">70% Scholarship</th>
+              <th class="num">30% Family Due</th>
+              <th class="num">Paid (USD)</th>
+              <th class="num">Paid (ZAR)</th>
+              <th class="num">Balance (USD)</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="semesterTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PAYMENTS & SLIPS -->
+  <section id="tab-payments" class="section">
+    <div class="card" style="margin-bottom:16px;">
+      <h2>Record Fee Payment (in Rands or USD) &amp; Attach Receipt / Slip</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Semester</label>
+          <select id="paySem"></select>
+        </div>
+        <div class="field">
+          <label>Payment Date</label>
+          <input type="date" id="payDate" />
+        </div>
+        <div class="field">
+          <label>Currency Paid</label>
+          <select id="payCurrency" onchange="updateConversionPreview()">
+            <option value="ZAR">ZAR (South African Rand)</option>
+            <option value="USD">USD (US Dollar)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="payAmountLabel">Amount Paid (ZAR)</label>
+          <input type="number" step="0.01" id="payAmount" placeholder="e.g. 17500.00" oninput="updateConversionPreview()" />
+        </div>
+        <div class="field">
+          <label>Exchange Rate on Payment Date (ZAR / 1 USD)</label>
+          <input type="number" step="0.0001" id="payRate" value="17.50" oninput="updateConversionPreview()" />
+        </div>
+        <div class="field">
+          <label>Converted Equivalent</label>
+          <input type="text" id="payConvertedPreview" readonly style="background:#f1f5f9;font-weight:700;color:#0f766e;" value="$0.00 USD" />
+        </div>
+        <div class="field">
+          <label>Payment Channel</label>
+          <select id="payMode">
+            <option value="EFT / Bank Transfer">EFT / Bank Transfer</option>
+            <option value="Telegraphic Transfer (SWIFT)">Telegraphic Transfer (SWIFT)</option>
+            <option value="Mukuru">Mukuru</option>
+            <option value="Mama Money">Mama Money</option>
+            <option value="Card / Online Portal">Card / Online Portal</option>
+            <option value="Cash Deposit">Cash Deposit</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Transaction / Receipt Reference</label>
+          <input type="text" id="payRef" placeholder="Bank Ref / POP Number" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Notes (e.g., Bank charges, sender, installment details)</label>
+          <input type="text" id="payNotes" placeholder="Optional note about this transfer" />
+        </div>
+      </div>
+
+      <div class="upload-zone">
+        <div class="upload-actions">
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            Upload Receipt / PDF Slip
+            <input type="file" accept="image/*,application/pdf" multiple style="display:none" onchange="handleFilesSelected(event, 'payment')" />
+          </label>
+          <label class="btn btn-teal btn-sm" style="cursor:pointer;">
+            Take Photo (Phone Camera)
+            <input type="file" accept="image/*" capture="environment" style="display:none" onchange="handleFilesSelected(event, 'payment')" />
+          </label>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openCameraModal('payment')">
+            Live Camera Scanner
+          </button>
+          <span style="font-size:0.79rem;color:var(--muted);">Attach one or multiple proof-of-payment slips or receipts.</span>
+        </div>
+        <div class="thumb-list" id="payDraftThumbs"></div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="savePayment()">Save Payment &amp; Slip</button>
+        <button class="btn btn-secondary" onclick="clearPaymentForm()">Clear Form</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Recorded Payments &amp; Bank Slips</h2>
+        <select id="filterPaySem" onchange="renderPayments()" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);">
+          <option value="ALL">All Semesters</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Semester</th>
+              <th class="num">Amount (ZAR)</th>
+              <th class="num">Rate (ZAR/USD)</th>
+              <th class="num">Equivalent (USD)</th>
+              <th>Channel &amp; Ref</th>
+              <th>Slips / Receipts</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="paymentsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: STUDENT VISA & PASSPORT -->
+  <section id="tab-travel" class="section">
+    <div class="grid-2">
+      <!-- STUDENT VISA CARD -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h2 style="margin:0;">Student Visa Details &amp; Image</h2>
+          <span id="visaBadge" class="badge badge-info">Not Entered</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Visa Number</label>
+            <input type="text" id="visaNumber" placeholder="e.g. V12345678" oninput="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>Visa Type / Category</label>
+            <input type="text" id="visaType" value="Student Visa (S-1 / Study)" oninput="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>Country / Issuing Mission</label>
+            <input type="text" id="visaCountry" placeholder="e.g. India (High Commission / Embassy)" oninput="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>Entries Allowed</label>
+            <select id="visaEntries" onchange="saveTravelInfo()">
+              <option value="Multiple Entry">Multiple Entry</option>
+              <option value="Single Entry">Single Entry</option>
+              <option value="Double Entry">Double Entry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Issue Date</label>
+            <input type="date" id="visaIssueDate" onchange="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>Expiration Date *</label>
+            <input type="date" id="visaExpiryDate" onchange="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>FRRO / Registration No. (If Applicable)</label>
+            <input type="text" id="visaFrro" placeholder="e.g. FRRO / Resident Permit No." oninput="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>FRRO / Extension Due Date</label>
+            <input type="date" id="visaFrroExpiry" onchange="saveTravelInfo()" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>Visa Conditions &amp; Renewal Notes</label>
+            <input type="text" id="visaNotes" placeholder="e.g. Must register with FRRO within 14 days of arrival; renew 60 days before expiry" oninput="saveTravelInfo()" />
+          </div>
+        </div>
+
+        <div class="upload-zone">
+          <div class="upload-actions">
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Upload Visa Image / PDF
+              <input type="file" accept="image/*,application/pdf" multiple style="display:none" onchange="handleFilesSelected(event, 'visa')" />
+            </label>
+            <label class="btn btn-teal btn-sm" style="cursor:pointer;">
+              Snap Visa Photo
+              <input type="file" accept="image/*" capture="environment" style="display:none" onchange="handleFilesSelected(event, 'visa')" />
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openCameraModal('visa')">
+              Live Camera
+            </button>
+          </div>
+          <div class="id-preview-box" id="visaGallery"></div>
+        </div>
+      </div>
+
+      <!-- PASSPORT CARD -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h2 style="margin:0;">Passport Details &amp; Bio-Page Scan</h2>
+          <span id="passBadge" class="badge badge-info">Not Entered</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Passport Number</label>
+            <input type="text" id="passNumber" placeholder="e.g. M12345678" oninput="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>Surname &amp; Given Names (As on Passport)</label>
+            <input type="text" id="passFullName" placeholder="Full legal name on bio page" oninput="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>Nationality / Issuing Country</label>
+            <input type="text" id="passCountry" placeholder="e.g. South Africa / Zimbabwe" oninput="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>Place of Issue</label>
+            <input type="text" id="passPlace" placeholder="e.g. Cape Town / Dept. of Home Affairs" oninput="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>Date of Issue</label>
+            <input type="date" id="passIssueDate" onchange="saveTravelInfo()" />
+          </div>
+          <div class="field">
+            <label>Expiration Date *</label>
+            <input type="date" id="passExpiryDate" onchange="saveTravelInfo()" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>Passport Notes (e.g. 6-month travel validity rule, blank pages left)</label>
+            <input type="text" id="passNotes" placeholder="Keep at least 6 months validity beyond study/travel dates" oninput="saveTravelInfo()" />
+          </div>
+        </div>
+
+        <div class="upload-zone">
+          <div class="upload-actions">
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Upload Passport Bio-Page / PDF
+              <input type="file" accept="image/*,application/pdf" multiple style="display:none" onchange="handleFilesSelected(event, 'passport')" />
+            </label>
+            <label class="btn btn-teal btn-sm" style="cursor:pointer;">
+              Snap Passport Photo
+              <input type="file" accept="image/*" capture="environment" style="display:none" onchange="handleFilesSelected(event, 'passport')" />
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openCameraModal('passport')">
+              Live Camera
+            </button>
+          </div>
+          <div class="id-preview-box" id="passportGallery"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: DOCUMENT VAULT -->
+  <section id="tab-documents" class="section">
+    <div class="card" style="margin-bottom:16px;">
+      <h2>Upload or Capture Official University Documents</h2>
+      <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">Store your daughter's Royal Global University Offer Letter, 70% Scholarship Award Letter, Admission Form, Police Clearance, Medical Certificate, and Fee Invoices.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label>Document Category</label>
+          <select id="docCategory">
+            <option value="Offer Letter">University Offer Letter</option>
+            <option value="70% Scholarship Letter">70% Scholarship Award Letter</option>
+            <option value="Fee Structure / Invoice">Fee Structure / Semester Invoice</option>
+            <option value="Registration / ID Card">Enrollment / University ID Card</option>
+            <option value="Medical / Police Clearance">Medical / Police Clearance</option>
+            <option value="Other Document">Other Official Document</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Document Title</label>
+          <input type="text" id="docTitle" placeholder="e.g. RGU Admission Offer Letter 2026" />
+        </div>
+        <div class="field">
+          <label>Issue / Valid Date</label>
+          <input type="date" id="docDate" />
+        </div>
+        <div class="field">
+          <label>Reference / Letter No.</label>
+          <input type="text" id="docRef" placeholder="e.g. RGU/INT/2026/089" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Notes / Key Terms</label>
+          <input type="text" id="docNotes" placeholder="e.g. Confirms 70% tuition scholarship; 30% ($1,000/sem) payable by student" />
+        </div>
+      </div>
+
+      <div class="upload-zone">
+        <div class="upload-actions">
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            Upload PDF / Image File
+            <input type="file" accept="image/*,application/pdf" multiple style="display:none" onchange="handleFilesSelected(event, 'document')" />
+          </label>
+          <label class="btn btn-teal btn-sm" style="cursor:pointer;">
+            Take Photo (Phone Camera)
+            <input type="file" accept="image/*" capture="environment" style="display:none" onchange="handleFilesSelected(event, 'document')" />
+          </label>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openCameraModal('document')">
+            Live Camera Scanner
+          </button>
+          <span style="font-size:0.79rem;color:var(--muted);">Multi-page letters supported (attach all pages).</span>
+        </div>
+        <div class="thumb-list" id="docDraftThumbs"></div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button class="btn btn-primary" onclick="saveDocument()">Save to Document Vault</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Saved Official Documents</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Title &amp; Notes</th>
+              <th>Date &amp; Ref</th>
+              <th>Attached Files</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="documentsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PREVIEW MODAL -->
+<div class="modal-backdrop" id="previewModal" onclick="if(event.target===this) closePreviewModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong id="previewTitle">Attachment Preview</strong>
+      <div style="display:flex;gap:8px;">
+        <a id="previewDownloadBtn" class="btn btn-primary btn-sm" download="attachment">Download File</a>
+        <button class="btn btn-secondary btn-sm" onclick="closePreviewModal()">Close</button>
+      </div>
+    </div>
+    <div id="previewBody" style="text-align:center;"></div>
+  </div>
+</div>
+
+<!-- LIVE CAMERA MODAL -->
+<div class="modal-backdrop" id="cameraModal" onclick="if(event.target===this) closeCameraModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong>Capture Receipt, Visa, Passport or Document</strong>
+      <button class="btn btn-secondary btn-sm" onclick="closeCameraModal()">Close</button>
+    </div>
+    <video id="cameraStream" autoplay playsinline></video>
+    <canvas id="cameraCanvas" style="display:none;"></canvas>
+    <div style="margin-top:12px;display:flex;justify-content:center;gap:10px;">
+      <button class="btn btn-teal" onclick="snapCameraPhoto()">Snap Photo</button>
+      <button class="btn btn-secondary" onclick="closeCameraModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+// ==========================================
+// 0. GENERATE PNG ICON & MANIFEST FOR HOME SCREEN SHORTCUT
+// ==========================================
+(function setupRguAppIconAndManifest() {
+  const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+    <defs>
+      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#059669"/>
+        <stop offset="100%" stop-color="#1e3a8a"/>
+      </linearGradient>
+    </defs>
+    <rect width="512" height="512" rx="115" fill="url(#bg)"/>
+    <polygon points="256,110 416,185 256,260 96,185" fill="#ffffff"/>
+    <path d="M156 225 V295 C156 335 356 335 356 295 V225 L256 272 Z" fill="#dbeafe"/>
+    <rect x="394" y="185" width="14" height="95" rx="7" fill="#fbbf24"/>
+    <circle cx="401" cy="288" r="14" fill="#fbbf24"/>
+    <rect x="166" y="355" width="180" height="54" rx="12" fill="#0f172a"/>
+    <text x="256" y="391" font-family="sans-serif" font-size="30" font-weight="bold" fill="#34d399" text-anchor="middle">RGU</text>
+  </svg>`;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+
+  img.onload = function() {
+    ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    const pngDataUrl = canvas.toDataURL('image/png');
+
+    document.getElementById('apple-icon').href = pngDataUrl;
+    document.getElementById('app-icon').href = pngDataUrl;
+
+    const manifest = {
+      name: "RGU Fee, Scholarship, Visa & Passport Tracker",
+      short_name: "RGU Tracker",
+      start_url: "./index.html",
+      display: "standalone",
+      background_color: "#f4f6fb",
+      theme_color: "#1e3a8a",
+      icons: [
+        {
+          src: pngDataUrl,
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "any maskable"
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    document.getElementById('app-manifest').href = URL.createObjectURL(manifestBlob);
+  };
+  img.src = url;
+})();
+
+const STORAGE_KEY = 'rgu_daughter_fee_tracker_v3';
+
+const defaultState = {
+  profile: {
+    name: '',
+    roll: '',
+    course: '',
+    currentSem: '1',
+    familyUsd: 1000,
+    scholPct: 70,
+    refRate: 17.50,
+    bankRef: ''
+  },
+  visa: {
+    number: '',
+    type: 'Student Visa (S-1 / Study)',
+    country: '',
+    entries: 'Multiple Entry',
+    issueDate: '',
+    expiryDate: '',
+    frro: '',
+    frroExpiry: '',
+    notes: '',
+    files: []
+  },
+  passport: {
+    number: '',
+    fullName: '',
+    country: '',
+    place: '',
+    issueDate: '',
+    expiryDate: '',
+    notes: '',
+    files: []
+  },
+  semesters: [
+    { id: 1, label: 'Semester 1', term: '2026 — Sem 1 (Current)', active: true },
+    { id: 2, label: 'Semester 2', term: '2026/27 — Sem 2', active: false },
+    { id: 3, label: 'Semester 3', term: '2027 — Sem 3', active: false },
+    { id: 4, label: 'Semester 4', term: '2027/28 — Sem 4', active: false },
+    { id: 5, label: 'Semester 5', term: '2028 — Sem 5', active: false },
+    { id: 6, label: 'Semester 6', term: '2028/29 — Sem 6', active: false }
+  ],
+  payments: [],
+  documents: [
+    {
+      id: 'doc-offer-placeholder',
+      category: 'Offer Letter',
+      title: 'Royal Global University — Official Offer Letter',
+      date: '',
+      ref: '',
+      notes: 'Upload or snap photo of signed admission offer letter',
+      files: []
+    },
+    {
+      id: 'doc-schol-placeholder',
+      category: '70% Scholarship Letter',
+      title: '70% Merit/International Scholarship Award Letter',
+      date: '',
+      ref: '',
+      notes: 'Covers 70% of tuition fees; remaining 30% ($1,000 USD/semester) paid by family',
+      files: []
+    }
+  ],
+  checklist: [
+    { id: 'c1', text: 'Offer Letter & 70% Scholarship Award Letter uploaded to vault', done: false },
+    { id: 'c2', text: 'Student Visa & Passport bio-page scans & expiry dates recorded', done: false },
+    { id: 'c3', text: 'Semester 1 family share ($1,000 USD) paid & bank slip attached', done: false },
+    { id: 'c4', text: 'Maintain minimum 75% class attendance for scholarship renewal', done: false },
+    { id: 'c5', text: 'Pass all Semester 1 subjects with zero backlogs/carried papers', done: false }
+  ]
+};
+
+let state = loadState();
+let draftPayFiles = [];
+let draftDocFiles = [];
+let activeCameraTarget = null;
+let mediaStream = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('rgu_daughter_fee_tracker_v2');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        ...defaultState,
+        ...parsed,
+        profile: { ...defaultState.profile, ...(parsed.profile || {}) },
+        visa: { ...defaultState.visa, ...(parsed.visa || {}) },
+        passport: { ...defaultState.passport, ...(parsed.passport || {}) }
+      };
+    }
+  } catch (e) { console.error(e); }
+  return JSON.parse(JSON.stringify(defaultState));
+}
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    alert('Browser storage is full. Please click "Export JSON Backup" to save a copy and remove very large attachments if needed.');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function fmtUsd(n) {
+  return '$' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtZar(n) {
+  return 'R ' + (Number(n) || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function daysUntil(dateStr) {
+  if (!dateStr) return null;
+  const target = new Date(dateStr + 'T00:00:00');
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.round((target - today) / (1000 * 60 * 60 * 24));
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function saveProfile() {
+  state.profile.name = document.getElementById('profName').value;
+  state.profile.roll = document.getElementById('profRoll').value;
+  state.profile.course = document.getElementById('profCourse').value;
+  state.profile.currentSem = document.getElementById('profCurrentSem').value;
+  state.profile.familyUsd = parseFloat(document.getElementById('profFamilyUsd').value) || 0;
+  state.profile.scholPct = parseFloat(document.getElementById('profScholPct').value) || 0;
+  state.profile.refRate = parseFloat(document.getElementById('profRefRate').value) || 17.50;
+  state.profile.bankRef = document.getElementById('profBankRef').value;
+  persist();
+  renderAll();
+}
+
+function saveTravelInfo() {
+  state.visa.number = document.getElementById('visaNumber').value;
+  state.visa.type = document.getElementById('visaType').value;
+  state.visa.country = document.getElementById('visaCountry').value;
+  state.visa.entries = document.getElementById('visaEntries').value;
+  state.visa.issueDate = document.getElementById('visaIssueDate').value;
+  state.visa.expiryDate = document.getElementById('visaExpiryDate').value;
+  state.visa.frro = document.getElementById('visaFrro').value;
+  state.visa.frroExpiry = document.getElementById('visaFrroExpiry').value;
+  state.visa.notes = document.getElementById('visaNotes').value;
+
+  state.passport.number = document.getElementById('passNumber').value;
+  state.passport.fullName = document.getElementById('passFullName').value;
+  state.passport.country = document.getElementById('passCountry').value;
+  state.passport.place = document.getElementById('passPlace').value;
+  state.passport.issueDate = document.getElementById('passIssueDate').value;
+  state.passport.expiryDate = document.getElementById('passExpiryDate').value;
+  state.passport.notes = document.getElementById('passNotes').value;
+
+  persist();
+  renderAll();
+}
+
+function populateForms() {
+  const p = state.profile;
+  document.getElementById('profName').value = p.name || '';
+  document.getElementById('profRoll').value = p.roll || '';
+  document.getElementById('profCourse').value = p.course || '';
+  document.getElementById('profCurrentSem').value = p.currentSem || '1';
+  document.getElementById('profFamilyUsd').value = p.familyUsd;
+  document.getElementById('profScholPct').value = p.scholPct;
+  document.getElementById('profRefRate').value = p.refRate;
+  document.getElementById('profBankRef').value = p.bankRef || '';
+  document.getElementById('payRate').value = p.refRate;
+
+  const v = state.visa;
+  document.getElementById('visaNumber').value = v.number || '';
+  document.getElementById('visaType').value = v.type || 'Student Visa (S-1 / Study)';
+  document.getElementById('visaCountry').value = v.country || '';
+  document.getElementById('visaEntries').value = v.entries || 'Multiple Entry';
+  document.getElementById('visaIssueDate').value = v.issueDate || '';
+  document.getElementById('visaExpiryDate').value = v.expiryDate || '';
+  document.getElementById('visaFrro').value = v.frro || '';
+  document.getElementById('visaFrroExpiry').value = v.frroExpiry || '';
+  document.getElementById('visaNotes').value = v.notes || '';
+
+  const ps = state.passport;
+  document.getElementById('passNumber').value = ps.number || '';
+  document.getElementById('passFullName').value = ps.fullName || '';
+  document.getElementById('passCountry').value = ps.country || '';
+  document.getElementById('passPlace').value = ps.place || '';
+  document.getElementById('passIssueDate').value = ps.issueDate || '';
+  document.getElementById('passExpiryDate').value = ps.expiryDate || '';
+  document.getElementById('passNotes').value = ps.notes || '';
+}
+
+function getFeeMath() {
+  const familyDue = Number(state.profile.familyUsd) || 1000;
+  const scholPct = Math.min(99, Math.max(0, Number(state.profile.scholPct) || 70));
+  const familyPct = (100 - scholPct) / 100;
+  const grossSem = familyPct > 0 ? familyDue / familyPct : familyDue;
+  const scholSem = grossSem - familyDue;
+  return { familyDue, scholPct, grossSem, scholSem };
+}
+
+function evaluateExpiry(dateStr, warnThresholdDays) {
+  const d = daysUntil(dateStr);
+  if (d === null) return { label: 'Not Set', sub: 'No expiry date entered', badgeClass: 'badge-info', level: 'none', days: null };
+  if (d < 0) return { label: `EXPIRED (${Math.abs(d)}d ago)`, sub: `Expired on ${dateStr}`, badgeClass: 'badge-unpaid', level: 'danger', days: d };
+  if (d <= warnThresholdDays) return { label: `${d} Days Left`, sub: `Expires ${dateStr} — Renew soon`, badgeClass: 'badge-partial', level: 'warn', days: d };
+  return { label: `${d} Days Valid`, sub: `Expires ${dateStr}`, badgeClass: 'badge-paid', level: 'ok', days: d };
+}
+
+function renderAll() {
+  const { familyDue, scholPct } = getFeeMath();
+  const p = state.profile;
+  const studentDisplay = p.name ? p.name : 'Daughter';
+  document.getElementById('headerSubtitle').textContent =
+    `Student: ${studentDisplay}${p.roll ? ' (' + p.roll + ')' : ''} • Current Term: Semester ${p.currentSem} • ${scholPct}% Scholarship / ${(100 - scholPct)}% Family Share (${fmtUsd(familyDue)} USD / Sem)`;
+
+  const sem1Payments = state.payments.filter(x => Number(x.semId) === 1);
+  const sem1PaidUsd = sem1Payments.reduce((s, x) => s + (Number(x.usdAmount) || 0), 0);
+  const sem1PaidZar = sem1Payments.reduce((s, x) => s + (Number(x.zarAmount) || 0), 0);
+  const sem1Bal = Math.max(0, familyDue - sem1PaidUsd);
+  const sem1Pct = familyDue > 0 ? Math.min(100, (sem1PaidUsd / familyDue) * 100) : 0;
+
+  document.getElementById('kpiSem1Due').textContent = fmtUsd(familyDue);
+  document.getElementById('kpiSem1Sub').textContent =
+    `Paid: ${fmtUsd(sem1PaidUsd)} (${fmtZar(sem1PaidZar)}) • Bal: ${fmtUsd(sem1Bal)}`;
+  document.getElementById('sem1Progress').style.width = sem1Pct.toFixed(1) + '%';
+
+  const totalUsd = state.payments.reduce((s, x) => s + (Number(x.usdAmount) || 0), 0);
+  const totalZar = state.payments.reduce((s, x) => s + (Number(x.zarAmount) || 0), 0);
+  document.getElementById('kpiTotalUsdPaid').textContent = fmtUsd(totalUsd);
+  document.getElementById('kpiTotalZarPaid').textContent = `Total Rands Paid: ${fmtZar(totalZar)}`;
+
+  const visaEval = evaluateExpiry(state.visa.expiryDate, 60);
+  const passEval = evaluateExpiry(state.passport.expiryDate, 180);
+
+  document.getElementById('kpiVisaStatus').textContent = visaEval.label;
+  document.getElementById('kpiVisaSub').textContent = state.visa.number
+    ? `Visa #${state.visa.number} • ${visaEval.sub}`
+    : visaEval.sub;
+
+  document.getElementById('kpiPassStatus').textContent = passEval.label;
+  document.getElementById('kpiPassSub').textContent = state.passport.number
+    ? `Passport #${state.passport.number} • ${passEval.sub}`
+    : passEval.sub;
+
+  const vBadge = document.getElementById('visaBadge');
+  vBadge.className = 'badge ' + visaEval.badgeClass;
+  vBadge.textContent = visaEval.label;
+
+  const pBadge = document.getElementById('passBadge');
+  pBadge.className = 'badge ' + passEval.badgeClass;
+  pBadge.textContent = passEval.label;
+
+  const alertEl = document.getElementById('expiryAlertContainer');
+  const alerts = [];
+  if (visaEval.level === 'danger' || visaEval.level === 'warn') {
+    alerts.push(`Student Visa (${state.visa.number || 'No #'}): ${visaEval.label} (${visaEval.sub})`);
+  }
+  if (passEval.level === 'danger' || passEval.level === 'warn') {
+    alerts.push(`Passport (${state.passport.number || 'No #'}): ${passEval.label} (${passEval.sub})`);
+  }
+  if (alerts.length) {
+    const isDanger = visaEval.level === 'danger' || passEval.level === 'danger';
+    alertEl.innerHTML = `
+      <div class="alert-banner ${isDanger ? 'alert-danger' : 'alert-warn'}">
+        <span>⚠️ Travel Document Notice: ${alerts.join('  |  ')}</span>
+        <button class="btn btn-secondary btn-sm" onclick="switchTab('travel', document.querySelectorAll('.tab-btn')[3])">View Visa &amp; Passport</button>
+      </div>
+    `;
+  } else {
+    alertEl.innerHTML = '';
+  }
+
+  renderTravelGalleries();
+  renderChecklist();
+  renderSemesters();
+  populateSemesterDropdowns();
+  renderPayments();
+  renderDocuments();
+}
+
+function renderTravelGalleries() {
+  renderIdGallery('visa', state.visa.files || [], 'visaGallery');
+  renderIdGallery('passport', state.passport.files || [], 'passportGallery');
+}
+
+function renderIdGallery(kind, files, containerId) {
+  const el = document.getElementById(containerId);
+  if (!files.length) {
+    el.innerHTML = `<span style="font-size:0.8rem;color:var(--muted);">No scan or photo attached yet. Upload or snap a photo above.</span>`;
+    return;
+  }
+  el.innerHTML = files.map((f, idx) => `
+    <div class="id-card-thumb" onclick="previewAttachment('${kind}', '${kind}', ${idx})" title="Click to view full size">
+      ${f.type && f.type.startsWith('image/')
+        ? `<img src="${f.dataUrl}" alt="${f.name}" />`
+        : `<div style="text-align:center;font-size:0.75rem;padding:4px;">📄<br/>${f.name.slice(0, 14)}</div>`}
+      <button type="button" class="id-card-del" onclick="event.stopPropagation(); removeTravelFile('${kind}', ${idx})">✕</button>
+    </div>
+  `).join('');
+}
+
+function removeTravelFile(kind, idx) {
+  if (!confirm('Remove this attached image/file?')) return;
+  if (kind === 'visa') state.visa.files.splice(idx, 1);
+  else state.passport.files.splice(idx, 1);
+  persist();
+  renderAll();
+  showToast('Attachment removed');
+}
+
+function renderChecklist() {
+  const el = document.getElementById('checklistContainer');
+  el.innerHTML = state.checklist.map((item, idx) => `
+    <label class="checklist-item">
+      <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklist(${idx})" style="margin-top:3px;" />
+      <span style="${item.done ? 'text-decoration:line-through;color:var(--muted);' : ''}">${item.text}</span>
+    </label>
+  `).join('');
+}
+
+function toggleChecklist(idx) {
+  state.checklist[idx].done = !state.checklist[idx].done;
+  persist();
+  renderChecklist();
+}
+
+function renderSemesters() {
+  const { familyDue, grossSem, scholSem } = getFeeMath();
+  const tbody = document.getElementById('semesterTableBody');
+  tbody.innerHTML = state.semesters.map(sem => {
+    const semPays = state.payments.filter(p => Number(p.semId) === Number(sem.id));
+    const paidUsd = semPays.reduce((s, p) => s + (Number(p.usdAmount) || 0), 0);
+    const paidZar = semPays.reduce((s, p) => s + (Number(p.zarAmount) || 0), 0);
+    const bal = familyDue - paidUsd;
+    const isCurrent = String(sem.id) === String(state.profile.currentSem);
+
+    let badge = `<span class="badge badge-unpaid">Unpaid</span>`;
+    if (bal <= 0.01) badge = `<span class="badge badge-paid">Paid in Full</span>`;
+    else if (paidUsd > 0) badge = `<span class="badge badge-partial">Partial</span>`;
+
+    return `
+      <tr style="${isCurrent ? 'background:#f0f9ff;' : ''}">
+        <td><strong>${sem.label}</strong> ${isCurrent ? '<span class="badge badge-info">Active</span>' : ''}</td>
+        <td><input type="text" value="${sem.term}" onchange="updateSemTerm(${sem.id}, this.value)" style="border:1px solid #cbd5e1;border-radius:6px;padding:4px 7px;width:155px;" /></td>
+        <td class="num">${fmtUsd(grossSem)}</td>
+        <td class="num" style="color:var(--accent);font-weight:600;">-${fmtUsd(scholSem)}</td>
+        <td class="num"><strong>${fmtUsd(familyDue)}</strong></td>
+        <td class="num" style="color:var(--success);font-weight:700;">${fmtUsd(paidUsd)}</td>
+        <td class="num">${fmtZar(paidZar)}</td>
+        <td class="num"><strong>${fmtUsd(Math.max(0, bal))}</strong></td>
+        <td>${badge}</td>
+        <td>
+          <button class="btn btn-secondary btn-sm" onclick="quickLogForSem(${sem.id})">+ Log Pay</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function updateSemTerm(id, val) {
+  const s = state.semesters.find(x => x.id === id);
+  if (s) { s.term = val; persist(); }
+}
+
+function addSemester() {
+  const nextId = state.semesters.length ? Math.max(...state.semesters.map(s => s.id)) + 1 : 1;
+  state.semesters.push({ id: nextId, label: `Semester ${nextId}`, term: `Semester ${nextId}`, active: false });
+  persist();
+  renderAll();
+  showToast(`Added Semester ${nextId}`);
+}
+
+function populateSemesterDropdowns() {
+  const paySem = document.getElementById('paySem');
+  const filterSem = document.getElementById('filterPaySem');
+  const prevPay = paySem.value;
+  const prevFilter = filterSem.value;
+
+  paySem.innerHTML = state.semesters.map(s => `<option value="${s.id}">${s.label} (${s.term})</option>`).join('');
+  filterSem.innerHTML = `<option value="ALL">All Semesters</option>` +
+    state.semesters.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
+
+  if (prevPay) paySem.value = prevPay;
+  if (prevFilter) filterSem.value = prevFilter;
+}
+
+function quickLogForSem(semId) {
+  document.getElementById('paySem').value = semId;
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  switchTab('payments', tabBtns[2]);
+}
+
+function updateConversionPreview() {
+  const cur = document.getElementById('payCurrency').value;
+  const amt = parseFloat(document.getElementById('payAmount').value) || 0;
+  const rate = parseFloat(document.getElementById('payRate').value) || 0;
+  const lbl = document.getElementById('payAmountLabel');
+  const prev = document.getElementById('payConvertedPreview');
+
+  if (cur === 'ZAR') {
+    lbl.textContent = 'Amount Paid (ZAR)';
+    const usd = rate > 0 ? amt / rate : 0;
+    prev.value = `${fmtUsd(usd)} USD (at R ${rate.toFixed(2)}/$)`;
+  } else {
+    lbl.textContent = 'Amount Paid (USD)';
+    const zar = amt * rate;
+    prev.value = `${fmtZar(zar)} ZAR (at R ${rate.toFixed(2)}/$)`;
+  }
+}
+
+function compressImage(file) {
+  return new Promise((resolve) => {
+    if (!file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ name: file.name, type: file.type || 'application/pdf', dataUrl: reader.result });
+      reader.readAsDataURL(file);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1400;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve({
+          name: file.name || 'capture.jpg',
+          type: 'image/jpeg',
+          dataUrl: canvas.toDataURL('image/jpeg', 0.8)
+        });
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleFilesSelected(event, target) {
+  const files = Array.from(event.target.files || []);
+  for (const f of files) {
+    const processed = await compressImage(f);
+    if (target === 'payment') draftPayFiles.push(processed);
+    else if (target === 'document') draftDocFiles.push(processed);
+    else if (target === 'visa') state.visa.files.push(processed);
+    else if (target === 'passport') state.passport.files.push(processed);
+  }
+  event.target.value = '';
+  if (target === 'payment' || target === 'document') {
+    renderDraftThumbs(target);
+  } else {
+    persist();
+    renderAll();
+  }
+  showToast(`${files.length} file(s) attached`);
+}
+
+function renderDraftThumbs(target) {
+  const list = target === 'payment' ? draftPayFiles : draftDocFiles;
+  const el = document.getElementById(target === 'payment' ? 'payDraftThumbs' : 'docDraftThumbs');
+  el.innerHTML = list.map((f, i) => `
+    <div class="thumb-chip">
+      ${f.type.startsWith('image/') ? `<img src="${f.dataUrl}" alt="" />` : `<span>📄</span>`}
+      <span>${f.name.slice(0, 22)}</span>
+      <button type="button" class="btn btn-sm" style="padding:1px 5px;color:#b91c1c;" onclick="removeDraftFile('${target}', ${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function removeDraftFile(target, idx) {
+  if (target === 'payment') draftPayFiles.splice(idx, 1);
+  else draftDocFiles.splice(idx, 1);
+  renderDraftThumbs(target);
+}
+
+async function openCameraModal(target) {
+  activeCameraTarget = target;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('Live camera stream is not supported in this browser window. Please use the "Snap Photo" or "Upload" button instead.');
+    return;
+  }
+  try {
+    mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    const video = document.getElementById('cameraStream');
+    video.srcObject = mediaStream;
+    document.getElementById('cameraModal').classList.add('open');
+  } catch (err) {
+    alert('Could not access camera directly (' + err.message + '). Use the "Snap Photo" button next to it.');
+  }
+}
+
+function snapCameraPhoto() {
+  const video = document.getElementById('cameraStream');
+  const canvas = document.getElementById('cameraCanvas');
+  if (!video.videoWidth) return;
+  const maxDim = 1400;
+  let w = video.videoWidth, h = video.videoHeight;
+  if (w > maxDim || h > maxDim) {
+    if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+    else { w = Math.round(w * maxDim / h); h = maxDim; }
+  }
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext('2d').drawImage(video, 0, 0, w, h);
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+  const item = { name: `Scan_${stamp}.jpg`, type: 'image/jpeg', dataUrl };
+
+  if (activeCameraTarget === 'payment') {
+    draftPayFiles.push(item);
+    renderDraftThumbs('payment');
+  } else if (activeCameraTarget === 'document') {
+    draftDocFiles.push(item);
+    renderDraftThumbs('document');
+  } else if (activeCameraTarget === 'visa') {
+    state.visa.files.push(item);
+    persist();
+    renderAll();
+  } else if (activeCameraTarget === 'passport') {
+    state.passport.files.push(item);
+    persist();
+    renderAll();
+  }
+  showToast('Photo captured');
+}
+
+function closeCameraModal() {
+  if (mediaStream) {
+    mediaStream.getTracks().forEach(t => t.stop());
+    mediaStream = null;
+  }
+  document.getElementById('cameraModal').classList.remove('open');
+}
+
+function savePayment() {
+  const semId = Number(document.getElementById('paySem').value) || 1;
+  const date = document.getElementById('payDate').value || new Date().toISOString().slice(0, 10);
+  const cur = document.getElementById('payCurrency').value;
+  const amt = parseFloat(document.getElementById('payAmount').value);
+  const rate = parseFloat(document.getElementById('payRate').value) || 17.50;
+  const mode = document.getElementById('payMode').value;
+  const ref = document.getElementById('payRef').value.trim();
+  const notes = document.getElementById('payNotes').value.trim();
+
+  if (!amt || amt <= 0) {
+    alert('Please enter a valid payment amount greater than 0.');
+    return;
+  }
+
+  const zarAmount = cur === 'ZAR' ? amt : amt * rate;
+  const usdAmount = cur === 'USD' ? amt : (rate > 0 ? amt / rate : 0);
+
+  state.payments.unshift({
+    id: 'pay-' + Date.now(),
+    semId,
+    date,
+    currency: cur,
+    zarAmount: Number(zarAmount.toFixed(2)),
+    rate: Number(rate.toFixed(4)),
+    usdAmount: Number(usdAmount.toFixed(2)),
+    mode,
+    ref,
+    notes,
+    files: [...draftPayFiles]
+  });
+
+  persist();
+  clearPaymentForm();
+  renderAll();
+  showToast('Payment saved');
+}
+
+function clearPaymentForm() {
+  document.getElementById('payAmount').value = '';
+  document.getElementById('payRef').value = '';
+  document.getElementById('payNotes').value = '';
+  draftPayFiles = [];
+  renderDraftThumbs('payment');
+  updateConversionPreview();
+}
+
+function renderPayments() {
+  const filterVal = document.getElementById('filterPaySem').value;
+  const tbody = document.getElementById('paymentsTableBody');
+  const list = state.payments.filter(p => filterVal === 'ALL' || Number(p.semId) === Number(filterVal));
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px;">No payments recorded yet.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(p => {
+    const sem = state.semesters.find(s => Number(s.id) === Number(p.semId));
+    const filesHtml = (p.files || []).map((f, idx) =>
+      `<button type="button" class="btn btn-secondary btn-sm" style="margin:2px;" onclick="previewAttachment('payment', '${p.id}', ${idx})">📎 ${f.name.slice(0, 14)}</button>`
+    ).join('');
+
+    return `
+      <tr>
+        <td>${p.date}</td>
+        <td><strong>${sem ? sem.label : 'Sem ' + p.semId}</strong></td>
+        <td class="num">${fmtZar(p.zarAmount)}</td>
+        <td class="num">R ${Number(p.rate).toFixed(2)}</td>
+        <td class="num" style="color:var(--success);font-weight:700;">${fmtUsd(p.usdAmount)}</td>
+        <td>
+          <div><strong>${p.mode || ''}</strong></div>
+          <div style="font-size:0.78rem;color:var(--muted);">${p.ref ? 'Ref: ' + p.ref : ''}${p.notes ? ' • ' + p.notes : ''}</div>
+        </td>
+        <td>${filesHtml || '<span style="color:var(--muted);font-size:0.78rem;">None</span>'}</td>
+        <td><button type="button" class="btn btn-danger btn-sm" onclick="deletePayment('${p.id}')">Delete</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function deletePayment(id) {
+  if (!confirm('Delete this payment record?')) return;
+  state.payments = state.payments.filter(p => p.id !== id);
+  persist();
+  renderAll();
+  showToast('Payment deleted');
+}
+
+function saveDocument() {
+  const category = document.getElementById('docCategory').value;
+  const title = document.getElementById('docTitle').value.trim();
+  const date = document.getElementById('docDate').value;
+  const ref = document.getElementById('docRef').value.trim();
+  const notes = document.getElementById('docNotes').value.trim();
+
+  if (!title && !draftDocFiles.length) {
+    alert('Please enter a document title or attach a file/photo.');
+    return;
+  }
+
+  state.documents.unshift({
+    id: 'doc-' + Date.now(),
+    category,
+    title: title || category,
+    date,
+    ref,
+    notes,
+    files: [...draftDocFiles]
+  });
+
+  document.getElementById('docTitle').value = '';
+  document.getElementById('docDate').value = '';
+  document.getElementById('docRef').value = '';
+  document.getElementById('docNotes').value = '';
+  draftDocFiles = [];
+  renderDraftThumbs('document');
+  persist();
+  renderAll();
+  showToast('Document saved to vault');
+}
+
+function renderDocuments() {
+  const tbody = document.getElementById('documentsTableBody');
+  if (!state.documents.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">No documents saved yet.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = state.documents.map(doc => {
+    const filesHtml = (doc.files || []).map((f, idx) =>
+      `<button type="button" class="btn btn-secondary btn-sm" style="margin:2px;" onclick="previewAttachment('document', '${doc.id}', ${idx})">📄 ${f.name.slice(0, 16)}</button>`
+    ).join('');
+
+    return `
+      <tr>
+        <td><span class="badge badge-info">${doc.category}</span></td>
+        <td>
+          <div><strong>${doc.title}</strong></div>
+          <div style="font-size:0.78rem;color:var(--muted);">${doc.notes || ''}</div>
+        </td>
+        <td style="font-size:0.8rem;">
+          <div>${doc.date || '—'}</div>
+          <div style="color:var(--muted);">${doc.ref || ''}</div>
+        </td>
+        <td>
+          ${filesHtml}
+          <label class="btn btn-teal btn-sm" style="margin:2px;cursor:pointer;">
+            + Add File/Photo
+            <input type="file" accept="image/*,application/pdf" multiple style="display:none" onchange="appendDocFiles(event, '${doc.id}')" />
+          </label>
+        </td>
+        <td>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteDocument('${doc.id}')">Delete</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function appendDocFiles(event, docId) {
+  const doc = state.documents.find(d => d.id === docId);
+  if (!doc) return;
+  const files = Array.from(event.target.files || []);
+  for (const f of files) {
+    const processed = await compressImage(f);
+    doc.files.push(processed);
+  }
+  event.target.value = '';
+  persist();
+  renderAll();
+  showToast('Attachment added to document!');
+}
+
+function deleteDocument(id) {
+  if (!confirm('Delete this document entry?')) return;
+  state.documents = state.documents.filter(d => d.id !== id);
+  persist();
+  renderAll();
+  showToast('Document removed');
+}
+
+function previewAttachment(kind, itemId, fileIdx) {
+  let file = null;
+  if (kind === 'visa') {
+    file = state.visa.files[fileIdx];
+  } else if (kind === 'passport') {
+    file = state.passport.files[fileIdx];
+  } else {
+    const list = kind === 'payment' ? state.payments : state.documents;
+    const item = list.find(x => x.id === itemId);
+    if (item && item.files) file = item.files[fileIdx];
+  }
+  if (!file) return;
+
+  document.getElementById('previewTitle').textContent = file.name || 'Attachment';
+  const dl = document.getElementById('previewDownloadBtn');
+  dl.href = file.dataUrl;
+  dl.download = file.name || 'attachment';
+
+  const body = document.getElementById('previewBody');
+  if (file.type && file.type.startsWith('image/')) {
+    body.innerHTML = `<img src="${file.dataUrl}" style="max-width:100%;max-height:72vh;border-radius:10px;" alt="Attachment" />`;
+  } else {
+    body.innerHTML = `<iframe src="${file.dataUrl}" style="width:100%;height:72vh;border:none;border-radius:10px;"></iframe>`;
+  }
+  document.getElementById('previewModal').classList.add('open');
+}
+
+function closePreviewModal() {
+  document.getElementById('previewModal').classList.remove('open');
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `RGU_Fee_Visa_Passport_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      state = {
+        ...defaultState,
+        ...parsed,
+        profile: { ...defaultState.profile, ...(parsed.profile || {}) },
+        visa: { ...defaultState.visa, ...(parsed.visa || {}) },
+        passport: { ...defaultState.passport, ...(parsed.passport || {}) }
+      };
+      persist();
+      populateForms();
+      renderAll();
+      showToast('Backup restored successfully!');
+    } catch (err) {
+      alert('Invalid backup file.');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function exportCSV() {
+  const headers = ['Date', 'Semester', 'ZAR_Paid', 'Exchange_Rate_ZAR_USD', 'USD_Equivalent', 'Channel', 'Reference', 'Notes', 'Attachments_Count'];
+  const lines = [headers.join(',')];
+  state.payments.forEach(p => {
+    const sem = state.semesters.find(s => Number(s.id) === Number(p.semId));
+    const row = [
+      p.date,
+      `"${(sem ? sem.label : 'Sem ' + p.semId).replace(/"/g, '""')}"`,
+      p.zarAmount,
+      p.rate,
+      p.usdAmount,
+      `"${(p.mode || '').replace(/"/g, '""')}"`,
+      `"${(p.ref || '').replace(/"/g, '""')}"`,
+      `"${(p.notes || '').replace(/"/g, '""')}"`,
+      p.files ? p.files.length : 0
+    ];
+    lines.push(row.join(','));
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `RGU_Payments_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+// Init
+document.getElementById('payDate').value = new Date().toISOString().slice(0, 10);
+populateForms();
+updateConversionPreview();
+renderAll();
+</script>
+</body>
+</html>
