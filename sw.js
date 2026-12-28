@@ -1,10 +1,10 @@
-const CACHE_NAME = 'rgu-tracker-v1';
+const CACHE_NAME = 'rgu-tracker-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './icon-192.png.jpg',
+  './icon-512.png.jpg'
 ];
 
 self.addEventListener('install', (event) => {
